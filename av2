@@ -318,6 +318,7 @@ SELECT * FROM compra_produto;
 -- 10. Testar tabela pagamento
 SELECT * FROM pagamento;
 
+--av2. questão 3
 SELECT 
     c.nome AS nome_cliente,
     e.logradouro,
@@ -331,3 +332,24 @@ WHERE
     e.cidade = 'Curitiba'
 ORDER BY 
     c.nome ASC;
+
+--av2. questão 9
+SELECT 
+    c.id_compra,
+    cl.nome AS nome_cliente,
+    p.forma_pagamento,
+    p.valor_pago
+FROM 
+    pagamento p
+INNER JOIN 
+    compra c ON c.id_compra = p.fk_compra
+INNER JOIN 
+    cliente cl ON cl.id_cliente = c.fk_cliente
+WHERE 
+    p.status_pagamento <> 'APROVADO'
+ORDER BY 
+    p.valor_pago DESC;
+
+
+
+
