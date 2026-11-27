@@ -319,12 +319,15 @@ SELECT * FROM compra_produto;
 SELECT * FROM pagamento;
 
 SELECT 
-  p.nome
-  p.marca
-  p.preco
-FROM produto p.
-INNER JOIN
-  
-ORDER BY preco ASC;
-
-
+    c.nome AS nome_cliente,
+    e.logradouro,
+    e.numero,
+    e.cep
+FROM 
+    endereco e
+INNER JOIN 
+    cliente c ON c.id_cliente = e.fk_cliente
+WHERE 
+    e.cidade = 'Curitiba'
+ORDER BY 
+    c.nome ASC;
